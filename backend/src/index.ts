@@ -1,8 +1,10 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import { prisma, redis } from "./lib/db.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 const app = express();
 
@@ -13,6 +15,7 @@ app.use(
     credentials: true,
   }),
 );
+app.use(cookieParser());
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/health", async (_req, res) => {
@@ -35,8 +38,9 @@ app.get("/health", async (_req, res) => {
   }
 });
 
+app.use("/api/auth", authRouter);
+
 // Week 1–3 Route Mounts:
-// app.use("/api/auth", authRouter);
 // app.use("/api/repos", reposRouter);
 // app.use("/api/webhooks", webhooksRouter);
 // app.use("/api/chat", chatRouter);

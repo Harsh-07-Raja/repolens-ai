@@ -4,7 +4,7 @@ Realistic daily milestones (~1–2 focused commits/day) to build and ship **Repo
 
 ## Week 1: Foundation & GitHub Integration
 - **Day 1 (Done):** Project scaffold, Docker Compose (`pgvector` + Redis), Express + TypeScript core, Prisma schema (`User`, `Repository`, `CodeChunk`, `PullRequestReview`, `AiUsageLog`).
-- **Day 2:** GitHub OAuth login flow + JWT cookie/bearer middleware + `/api/auth/me`.
+- **Day 2 (Done):** GitHub OAuth login flow + JWT cookie/bearer middleware + `/api/auth/me`.
 - **Day 3:** GitHub API client + `/api/repos` endpoints (list user repos, connect/disconnect repo).
 - **Day 4:** React + Vite + TypeScript + Tailwind frontend scaffold + Auth & Dashboard UI.
 
