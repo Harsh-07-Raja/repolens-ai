@@ -5,6 +5,7 @@ import helmet from "helmet";
 import { env } from "./config/env.js";
 import { prisma, redis } from "./lib/db.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { reposRouter } from "./modules/repos/repos.routes.js";
 
 const app = express();
 
@@ -39,9 +40,9 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/repos", reposRouter);
 
-// Week 1–3 Route Mounts:
-// app.use("/api/repos", reposRouter);
+// Week 2–3 Route Mounts:
 // app.use("/api/webhooks", webhooksRouter);
 // app.use("/api/chat", chatRouter);
 
